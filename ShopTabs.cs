@@ -21,24 +21,22 @@ namespace AnglerShop
 		// The shop window of the game: 10x4 slots of 42 pixels from (73, invBottom), the word "Shop" at x = 504.
 		// The tabs stick out from under its right edge like bookmarks out of a book, one next to every row of slots.
 		private const int TabX = 492;
-		private const float RowStep = 56 * 0.755f;
+		private const float SlotScale = 0.755f; // the tabs and their icons are drawn in the scale of the slots, so that the lines are equally thin
+		private const float RowStep = 56 * SlotScale;
 		private const int GameTextX = 504;
-		private const int TextShift = 54;
+		private const int TextShift = 44;
 
-		// A tab is as wide as its icon with the same space on both sides, and sticks out further under the cursor and when selected
-		private const int Padding = 9;
-		private const int HoveredExtra = 4;
-		private const int SelectedExtra = 8;
+		// A tab is a little lower than a slot, so it touches only the straight part of the slot's side, and starts under its frame.
+		private const int TabTop = 3;
+		private const int UnderSlot = 2;
 
-		// The shape of the rounded right side of a shop slot, in rows from its top: the tab starts right under the frame of the slot,
-		// so there is neither a gap at the corners nor a tab shining through the half transparent slot.
-		private static readonly (int row, int rows, int under)[] SlotEdge =
-		{
-			(0, 1, 7), (1, 2, 4), (3, 3, 2), (6, 27, 1), (33, 3, 2), (36, 2, 4), (38, 1, 7), (39, 1, 4)
-		};
+		// It is as wide as its icon with the same space on both sides, and sticks out further under the cursor and when it is open
+		private const int Padding = 8;
+		private const int HoveredExtra = 3;
+		private const int OpenExtra = 7;
 
 		private static readonly string[] TabTextures = { "Bait", "Crates", "Fish", "Rewards" };
-		private static Asset<Texture2D>[] tabs, icons;
+		private static Asset<Texture2D>[] closedTabs, openTabs, icons;
 		private static Asset<Texture2D> arrow;
 		private static readonly float[] widths = new float[4];
 		private static int lastHovered = -1;
@@ -60,7 +58,8 @@ namespace AnglerShop
 			On_Main.DrawNPCChatButtons += AddShopButton;
 			On_ItemSlot.DrawSavings += MoveSavings;
 			On_Utils.DrawBorderStringFourWay += MoveShopTitle;
-			tabs = TabTextures.Select(name => Mod.Assets.Request<Texture2D>("Assets/Tab" + name)).ToArray();
+			closedTabs = TabTextures.Select(name => Mod.Assets.Request<Texture2D>("Assets/Tab" + name)).ToArray();
+			openTabs = TabTextures.Select(name => Mod.Assets.Request<Texture2D>("Assets/Tab" + name + "On")).ToArray();
 			icons = TabTextures.Select(name => Mod.Assets.Request<Texture2D>("Assets/Icon" + name)).ToArray();
 			arrow = Mod.Assets.Request<Texture2D>("Assets/PageArrow");
 		}
@@ -69,7 +68,7 @@ namespace AnglerShop
 		{
 			current = -1;
 			priceByType.Clear();
-			tabs = icons = null;
+			closedTabs = openTabs = icons = null;
 			arrow = null;
 		}
 
@@ -124,12 +123,16 @@ namespace AnglerShop
 			orig(superColor, chatColor, numLines, focusText, focusText3);
 		}
 
-		// The word "Shop" and the money kept in the bank are right of the shop, where the tabs are now
+		// The word "Shop" and the money kept in the bank are right of the shop, where the tabs are now.
+		// Instead of "Shop" the name of the open tab is shown.
 		private static void MoveShopTitle(On_Utils.orig_DrawBorderStringFourWay orig, SpriteBatch sb, DynamicSpriteFont font, string text, float x, float y,
 			Color textColor, Color borderColor, Vector2 origin, float scale)
 		{
 			if (x == GameTextX && y == Main.instance.invBottom && AnglerShopOpen)
+			{
 				x += TextShift;
+				text = Text("Titles." + AnglerTabs.Names[current]);
+			}
 			orig(sb, font, text, x, y, textColor, borderColor, origin, scale);
 		}
 
@@ -149,34 +152,36 @@ namespace AnglerShop
 			layers.Insert(index, new LegacyGameInterfaceLayer("AnglerShop: Bookmarks", DrawBookmarks, InterfaceScaleType.UI)); // under the slots
 		}
 
-		private static int TabY(int tab) => Main.instance.invBottom + (int)(tab * RowStep);
+		private static int TabY(int tab) => Main.instance.invBottom + (int)(tab * RowStep) + TabTop;
+
+		private static int UsualWidth(int tab) => (int)(icons[tab].Width() * SlotScale) + Padding * 2;
 
 		private static bool DrawBookmarks()
 		{
 			if (!AnglerShopOpen || Main.recBigList)
 				return true;
-			for (int tab = 0; tab < tabs.Length; tab++)
+			for (int tab = 0; tab < icons.Length; tab++)
 				DrawBookmark(tab, TabY(tab));
 			return true;
 		}
 
 		private static void DrawBookmark(int tab, int y)
 		{
-			Texture2D texture = tabs[tab].Value, icon = icons[tab].Value;
-			bool selected = tab == current, hovered = tab == lastHovered;
-			int usual = icon.Width + Padding * 2;
-			float target = usual + (selected ? SelectedExtra : hovered ? HoveredExtra : 0);
+			bool open = tab == current, hovered = tab == lastHovered;
+			Texture2D texture = (open ? openTabs : closedTabs)[tab].Value, icon = icons[tab].Value;
+			int usual = UsualWidth(tab);
+			float target = usual + (open ? OpenExtra : hovered ? HoveredExtra : 0);
 			widths[tab] = widths[tab] < usual ? target : MathHelper.Lerp(widths[tab], target, 0.25f);
-			int width = (int)Math.Round(widths[tab] / 2) * 2; // whole pixels of the picture, which are 2x2 on the screen
+			int width = (int)Math.Round(widths[tab]);
 
 			// Only the end of the bookmark is visible, the rest is still under the page
-			Color color = selected ? Color.White : hovered ? new Color(235, 235, 235) : new Color(205, 205, 210);
-			foreach ((int row, int rows, int under) in SlotEdge)
-			{
-				int visible = width + under;
-				Main.spriteBatch.Draw(texture, new Vector2(TabX - under, y + row), new Rectangle(texture.Width - visible, row, visible, rows), color);
-			}
-			Main.spriteBatch.Draw(icon, new Vector2(TabX + (width - icon.Width) / 2 - 1, y + (texture.Height - icon.Height) / 2), color);
+			int visible = (int)Math.Round((width + UnderSlot) / SlotScale);
+			Color color = open || hovered ? Color.White : new Color(225, 225, 225);
+			Main.spriteBatch.Draw(texture, new Vector2(TabX - UnderSlot, y), new Rectangle(texture.Width - visible, 0, visible, texture.Height), color, 0f,
+				Vector2.Zero, SlotScale, SpriteEffects.None, 0f);
+			var center = new Vector2(TabX + width / 2 - 1, y + (int)(texture.Height * SlotScale / 2));
+			Main.spriteBatch.Draw(icon, center, null, open || hovered ? Color.White : new Color(205, 205, 205), 0f,
+				new Vector2(icon.Width / 2, icon.Height / 2), SlotScale, SpriteEffects.None, 0f);
 		}
 
 		private static bool DrawTabs()
@@ -184,8 +189,8 @@ namespace AnglerShop
 			if (!AnglerShopOpen || Main.recBigList)
 				return true;
 			int hoveredTab = -1;
-			for (int tab = 0; tab < tabs.Length; tab++)
-				if (Hovered(new Rectangle(TabX, TabY(tab), Math.Max(icons[tab].Width() + Padding * 2, (int)widths[tab]), tabs[tab].Height())))
+			for (int tab = 0; tab < icons.Length; tab++)
+				if (Hovered(new Rectangle(TabX, TabY(tab), Math.Max(UsualWidth(tab), (int)widths[tab]), (int)(closedTabs[tab].Height() * SlotScale))))
 					hoveredTab = tab;
 			if (hoveredTab != lastHovered && hoveredTab >= 0 && hoveredTab != current)
 				SoundEngine.PlaySound(SoundID.MenuTick);
@@ -200,7 +205,7 @@ namespace AnglerShop
 				}
 			}
 			if (PageCount > 1)
-				DrawPages(new Vector2(GameTextX + TextShift, TabY(3) + 8));
+				DrawPages(new Vector2(GameTextX + TextShift, TabY(3) + 6));
 			return true;
 		}
 

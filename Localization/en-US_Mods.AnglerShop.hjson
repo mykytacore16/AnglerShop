@@ -1,3 +1,10 @@
+Titles: {
+	Shop: Bait
+	Crates: Crates
+	Fish: Fish
+	Rewards: Rewards
+}
+
 Tabs: {
 	Shop: Bait
 	Crates: Crates and the fishing pond
