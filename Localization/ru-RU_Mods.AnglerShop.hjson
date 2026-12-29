@@ -1,0 +1,52 @@
+Tabs: {
+	Shop: Наживка
+	Crates: Ящики и пруд для рыбалки
+	Fish: Рыба, которую вы уже выловили
+	Rewards: Награды за квесты, которые вы уже получили
+}
+
+NextGoods: "Следующий босс для новых товаров: {0}"
+NextPage: Следующая страница
+PreviousPage: Предыдущая страница
+StageCondition: "Нужна победа над боссом: {0}"
+CalamityCondition: Нужна победа над боссом этого места
+
+Stages: {
+	Start: начало игры
+	KingSlime: "{$NPCName.KingSlime}"
+	EyeOfCthulhu: "{$NPCName.EyeofCthulhu}"
+	EvilBoss: "{$NPCName.EaterofWorldsHead} или {$NPCName.BrainofCthulhu}"
+	QueenBee: "{$NPCName.QueenBee}"
+	Skeletron: "{$NPCName.SkeletronHead}"
+	WallOfFlesh: "{$NPCName.WallofFlesh}"
+	QueenSlime: "{$NPCName.QueenSlimeBoss}"
+	AnyMech: любой механический босс
+	AllMechs: все механические боссы
+	Plantera: "{$NPCName.Plantera}"
+	Golem: "{$NPCName.Golem}"
+	DukeFishron: "{$NPCName.DukeFishron}"
+	MoonLord: "{$NPCName.MoonLordHead}"
+}
+
+Pond: {
+	Size: "Нужно места: {0}x{1} клеток"
+	Water: "Вода: {0} клеток"
+	Lava: "Лава: {0} клеток"
+	WorldEdge: Слишком близко к краю мира
+	Protected: Мешает то, что нельзя сломать (сундук, дерево)
+	PlayerInTheWay: На этом месте стоит игрок
+}
+
+Items: {
+	PocketPond: {
+		DisplayName: Карманный пруд
+		Tooltip:
+			'''
+			Строит место для рыбалки у курсора: помост, фонарь и пруд, где воды хватает на полную силу рыбалки
+			Нужно места: {0} клеток, у океана {1}. Возьмите в руку, и границы постройки будут видны заранее
+			Любые блоки на этом месте заменяются и не выпадают. Мешает только то, что нельзя сломать: сундуки, деревья
+			У океана пруд больше, чтобы клевала и океанская рыба; в Преисподней вместо воды лава
+			Срабатывает один раз
+			'''
+	}
+}

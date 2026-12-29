@@ -1,0 +1,13 @@
+Даёт Рыбаку настоящий магазин с четырьмя вкладками справа:
+- Наживка: открывается по боссам, цены ровно растут от 20 серебряных.
+- Ящики и Карманный пруд: ящики открываются по боссам от 4 золотых; пруд один раз строит готовое место для рыбалки.
+- Рыба, которую вы уже выловили: съедобная от 5 серебряных, полезная от 1 золотого.
+- Награды за квесты, которые вы уже получали от Рыбака.
+Наживки, ящики, рыба и награды из других модов добавляются сами.
+
+Gives the Angler a real shop with four tabs on its right side:
+- Bait: opens boss by boss, prices grow evenly from 20 silver.
+- Crates and the Pocket Fishing Pond: crates open boss by boss from 4 gold; the pond builds a ready fishing spot once.
+- Fish you have already caught: food fish from 5 silver, useful fish from 1 gold.
+- Quest rewards you have already received from the Angler.
+Baits, crates, fish and quest rewards of other mods are added by themselves.

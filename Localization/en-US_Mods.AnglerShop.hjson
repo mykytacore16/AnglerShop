@@ -1,0 +1,52 @@
+Tabs: {
+	Shop: Bait
+	Crates: Crates and the fishing pond
+	Fish: Fish you have caught
+	Rewards: Quest rewards you have received
+}
+
+NextGoods: "Next boss for new goods: {0}"
+NextPage: Next page
+PreviousPage: Previous page
+StageCondition: "After beating: {0}"
+CalamityCondition: After beating the boss of its place
+
+Stages: {
+	Start: the start of the game
+	KingSlime: "{$NPCName.KingSlime}"
+	EyeOfCthulhu: "{$NPCName.EyeofCthulhu}"
+	EvilBoss: "{$NPCName.EaterofWorldsHead} or {$NPCName.BrainofCthulhu}"
+	QueenBee: "{$NPCName.QueenBee}"
+	Skeletron: "{$NPCName.SkeletronHead}"
+	WallOfFlesh: "{$NPCName.WallofFlesh}"
+	QueenSlime: "{$NPCName.QueenSlimeBoss}"
+	AnyMech: any mechanical boss
+	AllMechs: all mechanical bosses
+	Plantera: "{$NPCName.Plantera}"
+	Golem: "{$NPCName.Golem}"
+	DukeFishron: "{$NPCName.DukeFishron}"
+	MoonLord: "{$NPCName.MoonLordHead}"
+}
+
+Pond: {
+	Size: "Space needed: {0}x{1} tiles"
+	Water: "Water: {0} tiles"
+	Lava: "Lava: {0} tiles"
+	WorldEdge: Too close to the edge of the world
+	Protected: Something unbreakable is in the way (a chest, a tree)
+	PlayerInTheWay: A player is standing in the way
+}
+
+Items: {
+	PocketPond: {
+		DisplayName: Pocket Fishing Pond
+		Tooltip:
+			'''
+			Builds a fishing spot at the cursor: a deck, a lamp and a pond with enough water for full fishing power
+			Space needed: {0} tiles, by the ocean {1}. Hold it to see the borders before building
+			Any blocks there are replaced and do not drop. Only what cannot be broken is in the way: chests, trees
+			By the ocean the pond is bigger, so that ocean fish bite too; in the Underworld it is filled with lava
+			Works once
+			'''
+	}
+}
